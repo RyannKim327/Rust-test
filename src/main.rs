@@ -8,9 +8,14 @@ use axum::{
 
 #[tokio::main]
 async fn main() {
+dotenvy::dotenv().ok();
 
-    const HOST: &str = "127.0.0.1";
-    const PORT: u16 = 3000;
+    let HOST = std::env::var("HOST")
+        .unwrap_or("127.0.0.1".to_string());
+
+    let PORT = std::env::var("PORT")
+        .unwrap_or("3000".to_string());
+    
 
     let app = Router::new()
         .route("/", get(home));
