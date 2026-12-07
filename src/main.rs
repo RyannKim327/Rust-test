@@ -1,8 +1,6 @@
 mod route;
-use route::index::home;
 
 use axum::{
-    routing::get,
     Router,
 };
 
@@ -17,8 +15,7 @@ dotenvy::dotenv().ok();
         .unwrap_or("3000".to_string());
     
 
-    let app = Router::new()
-        .route("/", get(home));
+    let app = route::endpoint_control(Router::new());
 
     let listener = tokio::net::TcpListener::bind(format!("{}:{}", HOST, PORT))
         .await
